@@ -111,46 +111,51 @@
   (time
    (next-seq-val "CONF.ACCOUNT_SEQ" data-source))
 
-  (new-account {:ds data-source
-                :name "boa-online"
+  (new-account {:ds          data-source
+                :name        "boa-online"
                 :description "checking/savings"
-                :user "foo"
-                :pass "bar"})
+                :user        "foo"
+                :pass        "bar"})
 
-  (new-named-account {:ds data-source
-                      :name "boa-online"
-                      :path "/banking/boa/online"
+  (new-named-account {:ds          data-source
+                      :name        "boa-online"
+                      :path        "/banking/boa/online"
                       :description "general checking and savings"
-                      :user "foo2"
-                      :pass "bar2"})
+                      :user        "foo2"
+                      :pass        "bar2"})
 
   data-source
 
   (bean data-source)
 
-  (select-account {:ds data-source :path "a.b.c"})
+  (select-account {:ds   data-source 
+                   :path "a.b.c"})
 
 
-  (-> (select-account {:ds data-source :path "a.b.c"})
+  (-> (select-account {:ds   data-source 
+                       :path "a.b.c"})
       str)
 
-  (time (-> (select-account {:ds data-source :path "a.b.c"})
+  (time (-> (select-account {:ds   data-source 
+                             :path "a.b.c"})
             first
             :ACCOUNT/USER_ID))
 
 
-  (insert-name {:ds data-source :name "a.b.c" :id 64})
+  (insert-name {:ds   data-source 
+                :name "a.b.c" 
+                :id   64})
 
-  (upsert-account {:ds data-source
-                   :name "Sample"
+  (upsert-account {:ds          data-source
+                   :name        "Sample"
                    :description "Sample for testing"
-                   :id (next-seq-val "CONF.ACCOUNT_SEQ" data-source)
-                   :user "foo"
-                   :pass "barw"})
+                   :id          (next-seq-val "CONF.ACCOUNT_SEQ" data-source)
+                   :user        "foo"
+                   :pass        "barw"})
 
-  (upsert-tag {:ds data-source
-               :id (next-seq-val "CONF.TAG_SEQ" data-source)
-               :name "test-tag"
+  (upsert-tag {:ds          data-source
+               :id          (next-seq-val "CONF.TAG_SEQ" data-source)
+               :name        "test-tag"
                :description "test descr"})
   ;;
   )
